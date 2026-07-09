@@ -8,16 +8,22 @@ It leverages cognitive science principles—retrieval practice, generation-befor
 
 ## Installation
 
-You can install the Mastery Learning skill into your workspace either automatically via the `skill` installer CLI or manually by extracting the skill archive.
+You can install the Mastery Learning skill into your workspace automatically via the `skills` CLI or manually by extracting the skill archive.
 
 ### Method 1: Automatic Installation (Recommended)
 Run the following command in the root of your project workspace to fetch and install the skill:
 
 ```bash
-SKILL_BASE_URL=https://github.com/Premansh12/Mastery/tree/main npx skill skills/mastery-learning
+npx skills add Premansh12/Mastery
 ```
 
-This installs the skill and its supporting files into `.codebuddy/skills/mastery-learning/` inside your project.
+This installs the skill and its supporting files into `.agents/skills/mastery-learning/` inside your project.
+
+*Alternative Installer CLI:*
+If using the older `skill` package CLI:
+```bash
+SKILL_BASE_URL=https://github.com/Premansh12/Mastery/tree/main npx skill skills/mastery-learning
+```
 
 ### Method 2: Manual Installation
 1. Download the [mastery-learning.skill](https://github.com/Premansh12/Mastery/raw/main/mastery-learning.skill) zip bundle from this repository.
