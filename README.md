@@ -176,18 +176,13 @@ Ensure the custom skill is active and mapped properly in your workspace.
 
 ### 2. Spaced Repetition Setup with Hermes Agent
 To get daily reviews pushed to your messaging app (Telegram/Discord):
-1.  **Deploy Hermes:** Ensure your self-hosted [Hermes Agent](https://github.com/NousResearch/Hermes) instance is running and has access to your learn directory workspace.
+1.  **Deploy Hermes:** Ensure your self-hosted [Hermes Agent]((https://github.com/NousResearch/hermes-agent)) instance is running and has access to your learn directory workspace.
 2.  **The Cron Trigger:** Add a cron line to your Hermes scheduler configuration:
     ```bash
     0 9 * * * python3 /path/to/Learn/scripts/review_check.py
     ```
 3.  **Review Check Script:** The `scripts/review_check.py` script automatically runs daily, processes your `review-state/*.json` files to check which concepts are due (`today >= last_reviewed + interval_days`), and prints a list of questions to Hermes.
 4.  **Grading Loop:** When you reply to Hermes with an explanation, it calls the script with the `--grade` flag, which prompts the underlying LLM to evaluate your recall, updates the state (ease, streak, and interval), and saves the updated JSON file back to your workspace.
-
-### 3. Syncing with Obsidian or NeuralDesk (Visual Second Brain)
-Turn your generated lessons and logs into a permanent personal knowledge vault:
-*   **HTML Asset Integration:** Because the lessons generated in `lessons/` are self-contained HTML (CSS/JS inline, no external dependencies), they can be viewed directly within Obsidian using the `HTML Reader` or `Iframe` community plugins.
-*   **Automatic Vault Mapping:** Map your vault directory to your `Learn` workspace. If you use [NeuralDesk](https://github.com/NeuralDesk) or another visual second brain, configure the Automatic Node Ingestion Engine (ANIE) to ingest files in `learning-records/` and map them as "Knowledge Nodes". This links your prerequisites, lessons, and quizzes into a beautiful interactive visual brain.
 
 ---
 
