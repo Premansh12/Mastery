@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><!-- LESSON TITLE --></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- REDESIGN: pick a display/body/mono trio per frontend-design skill, deliberate for this topic, not this default -->
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&family=Instrument+Serif:ital,wght@0,400;1,400&family=M+PLUS+Code+Latin:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* REDESIGN: this palette is a neutral placeholder only. Pick 4-6 named hex values
+       specific to the topic's own world before shipping a lesson — see frontend-design skill. */
+    --paper:#ebf5ee;       /* Mint Cream */
+    --paper-2:#bfd1e5;     /* Pale Sky */
+    --paper-3:#d8bfaa;     /* Desert Sand */
+    --ink:#542344;         /* Blackberry Cream */
+    --ink-soft:#3a2233;
+    --ink-faint:#808080;   /* Grey */
+    --accent-1:#542344;   /* Blackberry Cream as primary signature color */
+    --accent-2:#88305c;   /* lighter accent */
+    --green:#3F8F5C;      /* correct-answer color, keep muted, not neon */
+    --rule:#d8bfaa;        /* Desert Sand as thin borders */
+    --display: 'Instrument Serif', serif;
+    --body: 'Host Grotesk', sans-serif;
+    --mono: 'M PLUS Code Latin', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;}
+  em{font-style:italic;color:var(--accent-2);font-weight:500;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  .masthead{border-bottom:2px solid var(--ink);padding:22px 0 16px;}
+  .masthead-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);}
+  .masthead-title{font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:.01em;}
+
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;padding:64px 0 56px;border-bottom:1px solid var(--rule);align-items:center;}
+  .hero h1{font-family:var(--display);font-weight:600;font-size:clamp(46px,6vw,84px);line-height:.98;margin:0 0 22px;letter-spacing:-.01em;}
+  .hero .dek{font-size:20px;color:var(--ink-soft);max-width:46ch;margin:0 0 22px;}
+  .hero .meta{display:flex;gap:22px;font-family:var(--mono);font-size:12px;color:var(--ink-soft);flex-wrap:wrap;}
+  .hero .meta span b{color:var(--ink);}
+  .signature-box{display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .signature-caption{font-family:var(--mono);font-size:11px;color:var(--ink-faint);text-align:center;letter-spacing:.05em;}
+  /* REDESIGN: replace the placeholder SVG in .hero with one signature illustration
+     that embodies THIS topic's own vocabulary/mechanism — not a generic icon. */
+
+  article{padding:0 0 40px;}
+  .section{display:grid;grid-template-columns:1fr 260px;gap:48px;padding:56px 0;border-bottom:1px solid var(--rule);}
+  .section:last-of-type{border-bottom:none;}
+  .col-main{max-width:66ch;}
+  .sec-label{font-family:var(--mono);font-size:12px;color:var(--accent-1);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .sec-label .n{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--accent-1);display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:var(--accent-1);}
+  h2{font-family:var(--display);font-weight:600;font-size:34px;margin:0 0 18px;line-height:1.1;}
+  p{margin:0 0 16px;}
+  .col-main p:last-child{margin-bottom:0;}
+
+  .margin{border-left:1px solid var(--rule);padding-left:24px;}
+  .margin-note{margin-bottom:26px;}
+  .margin-note .label{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-faint);margin-bottom:6px;}
+  .margin-note .def{font-size:14.5px;color:var(--ink-soft);line-height:1.5;}
+  .margin-note .term{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--ink);display:block;margin-bottom:3px;}
+
+  .predict{background:var(--paper-2);border:1px solid var(--rule);border-left:4px solid var(--accent-2);padding:18px 20px;margin:22px 0;border-radius:2px;}
+  .predict .lab{font-family:var(--mono);font-size:11px;color:var(--accent-2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+  .predict p{font-size:16px;margin-bottom:0;}
+  .reveal-btn{margin-top:12px;background:none;border:1px solid var(--ink);color:var(--ink);font-family:var(--mono);font-size:12px;padding:7px 14px;cursor:pointer;border-radius:2px;}
+  .reveal-btn:hover{background:var(--ink);color:var(--paper);}
+  .reveal-ans{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--rule);font-size:15.5px;color:var(--ink-soft);}
+  .reveal-ans.show{display:block;}
+
+  blockquote{font-family:var(--display);font-style:italic;font-weight:500;font-size:25px;color:var(--ink);margin:26px 0;padding-left:20px;border-left:3px solid var(--accent-1);line-height:1.35;}
+  blockquote cite{display:block;font-family:var(--mono);font-style:normal;font-size:12px;color:var(--ink-faint);margin-top:10px;letter-spacing:.04em;}
+
+  .diagram{margin:28px 0;padding:22px;background:var(--paper-2);border:1px solid var(--rule);border-radius:3px;}
+  .diagram svg{width:100%;height:auto;display:block;}
+  .diagram-cap{font-family:var(--mono);font-size:11px;color:var(--ink-faint);margin-top:10px;text-align:center;letter-spacing:.03em;}
+  /* REDESIGN: every diagram should encode a relationship the prose doesn't repeat
+       (dual coding), and is required whenever a concept has real spatial/causal/sequential structure. */
+
+  .steps{list-style:none;margin:22px 0 0;padding:0;counter-reset:step;}
+  .steps li{counter-increment:step;position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--rule);}
+  .steps li:last-child{border-bottom:1px solid var(--rule);}
+  .steps li::before{content:counter(step);position:absolute;left:0;top:14px;font-family:var(--mono);font-size:12px;color:var(--paper);background:var(--ink);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .steps b{display:block;font-family:var(--display);font-weight:600;font-size:17px;margin-bottom:3px;}
+  .steps span{font-size:15px;color:var(--ink-soft);}
+  /* Use .steps ONLY when the content is a real, ordered sequence */
+
+  .glossary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 24px;margin-top:24px;}
+  .gterm b{display:block;font-family:var(--mono);font-size:13px;color:var(--accent-1);margin-bottom:4px;}
+  .gterm span{display:block;font-size:14px;color:var(--ink-soft);line-height:1.45;}
+
+  .quiz-section{padding:64px 0;background:var(--ink);color:var(--paper);}
+  .quiz-head{text-align:center;max-width:640px;margin:0 auto 40px;}
+  .quiz-head .sec-label{color:var(--accent-2);justify-content:center;}
+  .quiz-head .sec-label .n{border-color:var(--accent-2);color:var(--accent-2);}
+  .quiz-head h2{color:var(--paper);}
+  .quiz-head p{color:#B9B6AA;}
+  .qcard{background:var(--paper);color:var(--ink);border-radius:4px;padding:24px 26px;margin:0 0 20px;max-width:780px;margin-left:auto;margin-right:auto;}
+  .qcard .qn{font-family:var(--mono);font-size:11px;color:var(--ink-faint);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;}
+  .qcard .qtext{font-family:var(--display);font-weight:600;font-size:19px;margin-bottom:14px;}
+  .opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--rule);border-radius:3px;margin-bottom:8px;cursor:pointer;font-size:15px;transition:background .15s;}
+  .opt:hover{background:var(--paper-2);}
+  .opt input{margin-top:3px;}
+  .opt.correct{border-color:var(--green);background:#E4F1E8;}
+  .opt.incorrect{border-color:var(--accent-2);background:#FFE7E0;}
+  .quiz-submit-row{text-align:center;margin-top:12px;}
+  #submitQuiz{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-2);color:var(--ink);border:none;padding:14px 34px;border-radius:3px;cursor:pointer;}
+  #submitQuiz:hover{opacity:.85;}
+  #submitQuiz:disabled{opacity:.4;cursor:not-allowed;}
+  .result{max-width:780px;margin:36px auto 0;background:var(--paper);color:var(--ink);border-radius:4px;padding:30px 30px;display:none;}
+  .result.show{display:block;}
+  .result-top{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-bottom:18px;}
+  .score-txt{font-family:var(--display);font-weight:600;font-size:42px;}
+  .score-sub{font-family:var(--mono);font-size:12px;color:var(--ink-soft);}
+  .gap-box{background:var(--paper-2);border:1px solid var(--rule);border-left:4px solid var(--accent-2);padding:16px 18px;border-radius:2px;}
+  .gap-box .lab{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-2);margin-bottom:8px;}
+  .gap-list{margin:0 0 12px;padding-left:18px;font-size:14.5px;color:var(--ink-soft);}
+  .gap-list li{margin-bottom:4px;}
+  #gapReport{width:100%;min-height:110px;font-family:var(--mono);font-size:12.5px;background:var(--ink);color:#E3E1D8;border:none;border-radius:3px;padding:14px;resize:vertical;line-height:1.5;}
+  .copy-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;}
+  #copyBtn{font-family:var(--mono);font-size:12px;background:none;border:1px solid var(--ink);padding:8px 16px;border-radius:2px;cursor:pointer;}
+  #copyBtn:hover{background:var(--ink);color:var(--paper);}
+  .copy-hint{font-family:var(--mono);font-size:11px;color:var(--ink-faint);}
+  .all-correct{font-size:15px;color:var(--green);font-family:var(--mono);}
+  footer{padding:30px 0 50px;text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);}
+
+  @media (max-width:880px){
+    .hero{grid-template-columns:1fr;gap:34px;padding:44px 0;}
+    .section{grid-template-columns:1fr;gap:24px;}
+    .margin{border-left:none;border-top:1px solid var(--rule);padding-left:0;padding-top:18px;display:flex;flex-wrap:wrap;gap:24px;}
+    .margin-note{margin-bottom:0;flex:1 1 220px;}
+    .glossary-grid{grid-template-columns:1fr;}
+    body{font-size:16.5px;}
+    .wrap{padding:0 20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="wrap masthead-row">
+    <div class="eyebrow"><!-- e.g. Field Notes — Vol. NN — Sub-topic name --></div>
+    <div class="masthead-title"><!-- short series/desk name --></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1><!-- lesson title as a thesis, not just the topic name --></h1>
+      <p class="dek"><!-- one sentence: what this lesson does for the reader --></p>
+      <div class="meta">
+        <span>READ <b><!-- est --></b></span>
+        <span>LEVEL <b><!-- from diagnostic --></b></span>
+        <span><!-- another relevant meta field, topic-dependent --></span>
+        <!-- INTEGRATION: If a companion sandbox exists, uncomment this block -->
+        <!-- <span>PRACTICE: <b><a href="../sandboxes/slug.html" style="color:var(--accent-1); text-decoration:none;">Launch Sandbox ↗</a></b></span> -->
+      </div>
+    </div>
+    <div class="signature-box">
+      <!-- REDESIGN: replace with one signature SVG illustration specific to this topic -->
+      <svg viewBox="0 0 260 170"><rect x="0" y="0" width="260" height="170" fill="var(--paper-3)"/></svg>
+      <div class="signature-caption"><!-- caption for the signature visual --></div>
+    </div>
+  </section>
+
+  <article>
+
+    <!-- Repeat this .section block per concept. Number sec-label sequentially.
+         Include a .predict box wherever the reader could plausibly guess before being told.
+         Include a .diagram wherever the concept has real spatial/causal/sequential structure. -->
+    <section class="section">
+      <div class="col-main">
+        <div class="sec-label"><span class="n">1</span><!-- section eyebrow --></div>
+        <h2><!-- section headline --></h2>
+        <p><!-- body, using real field terminology throughout --></p>
+
+        <div class="predict">
+          <div class="lab">Before you keep reading — predict</div>
+          <p><!-- a question the reader could plausibly attempt --></p>
+          <button class="reveal-btn" onclick="this.nextElementSibling.classList.toggle('show')">Reveal</button>
+          <div class="reveal-ans"><!-- the answer/explanation --></div>
+        </div>
+      </div>
+      <div class="margin">
+        <div class="margin-note">
+          <span class="term"><!-- term --></span>
+          <div class="def"><!-- precise definition --></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY (always its own full-width section, near the end) -->
+    <section class="section" style="grid-template-columns:1fr;">
+      <div class="col-main" style="max-width:none;">
+        <div class="sec-label"><span class="n">N</span>Reference</div>
+        <h2>Glossary</h2>
+        <div class="glossary-grid">
+          <div class="gterm"><b><!-- term --></b><span><!-- definition --></span></div>
+        </div>
+      </div>
+    </section>
+
+  </article>
+</div>
+
+<!-- QUIZ -->
+<section class="quiz-section" id="quizSection">
+  <div class="wrap">
+    <div class="quiz-head">
+      <div class="sec-label"><span class="n">N</span>Check yourself</div>
+      <h2><!-- e.g. "Six questions, one honest score" --></h2>
+      <p>Answer without scrolling back up. Whatever you miss gets written into a report at the end — paste it into your next lesson pass and it targets the gaps specifically.</p>
+    </div>
+    <form id="quizForm"></form>
+    <div class="quiz-submit-row"><button id="submitQuiz" type="button">Grade me</button></div>
+    <div class="result" id="result">
+      <div class="result-top">
+        <div><div class="score-txt" id="scoreTxt">0 / 0</div><div class="score-sub">score</div></div>
+      </div>
+      <div id="gapArea"></div>
+    </div>
+  </div>
+</section>
+
+<footer><!-- colophon --></footer>
+
+<script>
+// Fill this array per lesson. Each item needs: q, opts[], correct (index), concept, gap.
+const QUESTIONS = [
+  // {
+  //   q: "...",
+  //   opts: ["...", "...", "...", "..."],
+  //   correct: 0,
+  //   concept: "short label used in the gap report",
+  //   gap: "one sentence re-explaining the missed concept, written to be pasted into the next lesson"
+  // },
+];
+
+const form = document.getElementById('quizForm');
+QUESTIONS.forEach((item, qi) => {
+  const card = document.createElement('div');
+  card.className = 'qcard';
+  card.innerHTML = `
+    <div class="qn">Question ${qi+1} of ${QUESTIONS.length}</div>
+    <div class="qtext">${item.q}</div>
+    ${item.opts.map((opt, oi) => `
+      <label class="opt" data-q="${qi}" data-o="${oi}">
+        <input type="radio" name="q${qi}" value="${oi}">
+        <span>${opt}</span>
+      </label>
+    `).join('')}
+  `;
+  form.appendChild(card);
+});
+
+document.getElementById('submitQuiz').addEventListener('click', () => {
+  let score = 0;
+  const gaps = [];
+
+  QUESTIONS.forEach((item, qi) => {
+    const selected = form.querySelector(`input[name="q${qi}"]:checked`);
+    const opts = form.querySelectorAll(`.opt[data-q="${qi}"]`);
+    opts.forEach(o => o.style.pointerEvents = 'none');
+
+    if (selected) {
+      const chosen = parseInt(selected.value);
+      form.querySelector(`.opt[data-q="${qi}"][data-o="${item.correct}"]`).classList.add('correct');
+      if (chosen === item.correct) {
+        score++;
+      } else {
+        form.querySelector(`.opt[data-q="${qi}"][data-o="${chosen}"]`).classList.add('incorrect');
+        gaps.push(item);
+      }
+    } else {
+      form.querySelector(`.opt[data-q="${qi}"][data-o="${item.correct}"]`).classList.add('correct');
+      gaps.push(item);
+    }
+  });
+
+  document.getElementById('scoreTxt').textContent = `${score} / ${QUESTIONS.length}`;
+  document.getElementById('submitQuiz').disabled = true;
+
+  const gapArea = document.getElementById('gapArea');
+  if (gaps.length === 0) {
+    gapArea.innerHTML = `<div class="all-correct">Clean sweep — no gaps to report. Move on to the next sub-topic.</div>`;
+  } else {
+    const listHtml = gaps.map(g => `<li><strong>${g.concept}</strong> — ${g.gap}</li>`).join('');
+    const reportText =
+`GAP REPORT — <!-- LESSON TITLE --> (score ${score}/${QUESTIONS.length})
+Paste this into the next lesson pass to target these specifically:
+
+${gaps.map((g,i) => `${i+1}. ${g.concept}: missed "${g.q}" — correct answer: "${g.opts[g.correct]}"`).join('\n')}
+
+Instruction for the agent: rebuild the next pass on this sub-topic focused only on the gaps above. Re-explain each with a fresh example or diagram, ask me to predict before revealing, then re-quiz only these concepts.`;
+
+    gapArea.innerHTML = `
+      <div class="gap-box"><div class="lab">What to fix next</div><ul class="gap-list">${listHtml}</ul></div>
+      <div class="copy-row" style="margin-top:14px;"><span class="copy-hint">↓ copy this into your next lesson</span></div>
+      <textarea id="gapReport" readonly>${reportText}</textarea>
+      <div class="copy-row"><button id="copyBtn">Copy gap report</button><span class="copy-hint" id="copyMsg"></span></div>
+    `;
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const ta = document.getElementById('gapReport');
+      ta.select();
+      navigator.clipboard.writeText(ta.value).then(() => {
+        document.getElementById('copyMsg').textContent = 'copied ✓';
+      });
+    });
+  }
+
+  document.getElementById('result').classList.add('show');
+  document.getElementById('result').scrollIntoView({behavior:'smooth', block:'nearest'});
+});
+</script>
+
+</body>
+</html>
