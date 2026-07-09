@@ -6,6 +6,30 @@ It leverages cognitive science principles—retrieval practice, generation-befor
 
 ---
 
+## Installation
+
+You can install the Mastery Learning skill into your workspace either automatically via the `skill` installer CLI or manually by extracting the skill archive.
+
+### Method 1: Automatic Installation (Recommended)
+Run the following command in the root of your project workspace to fetch and install the skill:
+
+```bash
+SKILL_BASE_URL=https://github.com/Premansh12/Mastery/tree/main npx skill skills/mastery-learning
+```
+
+This installs the skill and its supporting files into `.codebuddy/skills/mastery-learning/` inside your project.
+
+### Method 2: Manual Installation
+1. Download the [mastery-learning.skill](https://github.com/Premansh12/Mastery/raw/main/mastery-learning.skill) zip bundle from this repository.
+2. Create the target skills directory for your coding assistant (e.g., `.agents/skills/` for Antigravity/Claude Code, or `.codebuddy/skills/` for Codebuddy).
+3. Unzip the contents of `mastery-learning.skill` into that directory:
+   ```bash
+   unzip -o mastery-learning.skill -d .agents/skills/
+   ```
+4. Verify that `SKILL.md`, `references/`, and `assets/` folders exist under `.agents/skills/mastery-learning/`.
+
+---
+
 ## Detailed Feature Summary
 
 The Mastery Learning Skill is built on validated cognitive science principles to transform coding assistants into active tutors rather than passive text generators. Below is a detailed breakdown of its core features and under-the-hood mechanisms:
